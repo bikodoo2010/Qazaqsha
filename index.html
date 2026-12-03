@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кодты қазақша үйрен</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic-ext">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eaf1f4;--ink:#10243a;--mut:#4a6073;--line:#c3d3da;--blue:#1d6f9b;--gold:#d9961a;--code:#dce8ed;--ok:#25764f;--bad:#a8322d;--btx:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--ink:#e4edf2;--mut:#93a8b6;--line:#27404f;--blue:#5fb3de;--gold:#e8b13c;--code:#15262f;--ok:#58c08c;--bad:#ff8a80;--btx:#0e1a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a22;--ink:#e4edf2;--mut:#93a8b6;--line:#27404f;--blue:#5fb3de;--gold:#e8b13c;--code:#15262f;--ok:#58c08c;--bad:#ff8a80;--btx:#0e1a22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "PT Serif",Georgia,"Times New Roman",serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 14px}
+h1{font:700 clamp(34px,8vw,52px)/1.08 "PT Serif",Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{margin:0 0 22px;color:var(--mut);font:16px/1.5 "PT Sans",system-ui,sans-serif}
+.band{position:relative;height:22px}
+.band b,.band i{position:absolute;left:0;top:0;height:100%}
+.band b{width:100%;background:var(--line)}
+.band i{width:0;background:var(--gold);transition:width .6s ease}
+.band b,.band i{-webkit-mask:var(--horn) repeat-x left center/40px 24px;mask:var(--horn) repeat-x left center/40px 24px}
+:root{--horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20 12C20 4 8 4 8 12c0 5 7 5 7 0'/%3E%3Cpath d='M20 12c0-8 12-8 12 0 0 5-7 5-7 0'/%3E%3C/g%3E%3C/svg%3E")}
+ol.steps{list-style:none;display:flex;gap:0;margin:22px 0 8px;padding:0 0 6px;overflow-x:auto;font:15px/1.3 "PT Sans",system-ui,sans-serif}
+ol.steps li{flex:1 0 108px;position:relative;padding-top:20px}
+ol.steps li::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--line)}
+ol.steps li.done::before{background:var(--blue)}
+ol.steps button{all:unset;cursor:pointer;display:block;padding:4px 10px 4px 0;color:var(--mut)}
+ol.steps button::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+ol.steps li.done button::before{background:var(--blue);border-color:var(--blue)}
+ol.steps li.on button{color:var(--ink);font-weight:700}
+ol.steps li.on button::before{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-bottom:60px}
+h2{font:700 30px/1.2 "PT Serif",Georgia,serif;margin:30px 0 10px}
+h3{font:700 19px/1.3 "PT Sans",system-ui,sans-serif;margin:36px 0 6px}
+p{margin:0 0 14px}
+pre{margin:18px 0;padding:16px 18px;background:var(--code);border-left:5px solid var(--gold);overflow-x:auto;font:400 15px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--ink)}
+.opt{all:unset;cursor:pointer;display:flex;gap:14px;align-items:baseline;width:100%;padding:9px 0;border-bottom:1px solid var(--line)}
+.opt .k{font:700 16px "PT Sans",sans-serif;color:var(--blue);width:1.4em}
+.opt.ok{color:var(--ok);font-weight:700}
+.opt.bad{color:var(--bad);text-decoration:line-through}
+.repl{display:flex;align-items:center;gap:10px;background:var(--code);padding:6px 12px;border-radius:4px;margin-top:10px}
+.repl span{font:600 15px "JetBrains Mono",monospace;color:var(--blue)}
+.repl input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:400 16px "JetBrains Mono",ui-monospace,monospace;padding:8px 0}
+.row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;font-family:"PT Sans",system-ui,sans-serif}
+.btn{border:0;border-radius:4px;background:var(--blue);color:var(--btx);padding:11px 20px;font:700 16px "PT Sans",system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.msg{margin-top:12px;min-height:28px;font:700 16px/1.5 "PT Sans",system-ui,sans-serif}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}.msg.hint{color:var(--mut);font-weight:400}
+.nav2{display:flex;justify-content:space-between;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.screen{background:#0e1a22;color:#e4edf2;border-left:5px solid var(--blue);padding:12px 18px;margin:0 0 18px;font:400 15px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.screen span{display:block;color:#8fb4c9;font:13px "PT Sans",sans-serif;margin-bottom:4px}
+.fig{margin:18px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"JetBrains Mono",ui-monospace,monospace}
+.cells{display:flex;gap:6px;flex-wrap:wrap}
+.cell{min-width:52px;padding:6px 10px 8px;border:2px solid var(--blue);text-align:center;font-weight:600;font-size:15px}
+.cell small{display:block;font:12px "PT Sans",sans-serif;color:var(--mut)}
+.cell.hi{background:var(--gold);border-color:var(--gold);color:#10243a}
+.cell.hi small{color:#10243a}
+.cap{margin:12px 0 0;font:15px/1.5 "PT Sans",system-ui,sans-serif;color:var(--mut)}
+.mach{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.mach b{background:var(--blue);color:var(--btx);padding:8px 14px;border-radius:4px}
+.mach span{border:2px solid var(--line);padding:6px 10px}
+.mach i{font-style:normal;color:var(--mut)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 0;max-width:320px;font-size:15px}
+.kv span{padding:6px 12px;border:2px solid var(--blue)}
+.kv span:nth-child(odd){background:var(--code);font-weight:600}
+.kv span:nth-child(even){margin-left:-2px}
+.flow{font-size:15px}
+.flow b{display:inline-block;background:var(--blue);color:var(--btx);padding:6px 12px;border-radius:4px;margin-bottom:6px}
+.flow div{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:6px 0 6px 14px}
+.flow em{font-style:normal;color:var(--blue);font-weight:700}
+.tabs{display:flex;gap:24px;margin-top:20px;font:700 18px "PT Sans",system-ui,sans-serif}
+.tabs button{all:unset;cursor:pointer;padding:4px 0;border-bottom:3px solid transparent;color:var(--mut)}
+.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ed{width:100%;background:var(--code);color:var(--ink);border:0;border-left:5px solid var(--gold);padding:14px 16px;font:400 15px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;resize:vertical;tab-size:4}
+.test{margin:12px 0;border-left:4px solid var(--line);padding:2px 0 2px 12px;font-family:"PT Sans",system-ui,sans-serif}
+.test.ok{border-color:var(--ok)}.test.bad{border-color:var(--bad)}
+.test b{font-size:16px}.test.ok b{color:var(--ok)}.test.bad b{color:var(--bad)}
+.io{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:4px;font-size:14px}
+.io span{color:var(--mut)}
+.io code{white-space:pre-wrap;word-break:break-word;font:14px "JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){.band i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Кодты қазақша үйрен</h1>
+<p class="sub">Python тілі: жиырма екі қысқа сабақ, әрқайсысында өзің жазатын бір жол код. Сосын 8 есепті 3 тестпен тексер.</p>
+<div class="band" role="progressbar" aria-label="Өту барысы" aria-valuemin="0" aria-valuemax="22" id="pb"><b></b><i id="fill"></i></div>
+<div class="tabs" id="tabs"></div>
+<ol class="steps" id="steps"></ol>
+</header>
+<main id="view"></main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+const L=[
+{t:"Бағдарлама",p:"Бағдарлама — компьютерге арналған қадамдық нұсқаулық. Біз не істеу керегін жазамыз, компьютер соны орындайды. Python тілі жеңіл әрі түсінікті. print() — экранға мәтін шығаратын команда.",
+ c:'print("Сәлем, әлем!")',q:"Экранға мәтін шығару үшін қай команда қолданылады?",o:["print()","input()","if"],a:0,
+ task:"Экранға «Сәлем» деп шығаратын код жаз.",re:/^print\(\s*(["']).+\1\s*\)$/,hint:'print("Сәлем")'},
+{t:"Айнымалылар",p:"Айнымалы — мәнді сақтайтын жәшік. Оның аты болады. Мысалы, name — жәшіктің аты, «Айгүл» — ішіндегі мән. «=» белгісі «сақта» дегенді білдіреді.",
+ c:'name = "Айгүл"\nage = 12\nprint(name)',q:"age = 12 жолында 12 деген не?",o:["Айнымалының мәні","Айнымалының аты","Команда"],a:0,
+ task:"age айнымалысына 12 санын сақта.",re:/^age\s*=\s*12$/,hint:"age = 12"},
+{t:"Енгізу",p:"input() пайдаланушыдан жауап сұрайды. Жауап айнымалыға сақталады. Жақшаның ішіндегі мәтін — сұрақ.",
+ c:'name = input("Атың кім? ")\nprint("Сәлем,", name)',q:"input() не істейді?",o:["Экранға мәтін шығарады","Пайдаланушыдан деректі сұрайды","Бағдарламаны тоқтатады"],a:1,
+ task:"name айнымалысына input() нәтижесін сақта. Сұрақ: Атың кім?",re:/^name\s*=\s*input\(\s*(["']).+\1\s*\)$/,hint:'name = input("Атың кім? ")'},
+{t:"Сандар",p:"Python калькулятор сияқты есептейді: + қосады, - азайтады, * көбейтеді, / бөледі. Бөлгендегі қалдықты % табады, бүтін бөлігін // береді. Алдымен көбейту мен бөлу, содан кейін қосу мен азайту орындалады.",
+ c:'print(2 + 3 * 4)\nprint(7 // 2)\nprint(7 % 2)',q:"print(7 // 2) экранға не шығарады?",o:["3","3.5","1"],a:0,
+ task:"10-ды 3-ке бөлгендегі қалдықты шығар.",re:/^print\(\s*10\s*%\s*3\s*\)$/,hint:"print(10 % 3)"},
+{t:"Мәтін",p:"Тырнақшаның ішіндегі мәтін жол (str) деп аталады. len() мәтіннің неше таңбадан тұратынын санайды. f-жолы мәтіннің ішіне айнымалыны қояды: алдына f жазып, айнымалыны {} жақшасына салады.",
+ c:'name = "Айгүл"\nprint(len(name))\nprint(f"Сәлем, {name}!")',q:"len('Python') нәтижесі қандай?",o:["5","6","7"],a:1,
+ task:"«Python» сөзінің ұзындығын шығар.",re:/^print\(\s*len\(\s*(["'])Python\1\s*\)\s*\)$/,hint:'print(len("Python"))'},
+{t:"Салыстыру",p:"Салыстыру нәтижесі True (рас) немесе False (жалған) болады. == тең екенін, != тең емес екенін тексереді. Бір «=» мәнді сақтайды, ал екі «==» салыстырады. and екі шарттың екеуі де рас болуын, or біреуінің рас болуы жеткілікті екенін білдіреді.",
+ c:'print(5 == 5)\nprint(3 > 5)\nprint(3 > 1 and 2 > 1)',q:"print(3 > 5) нәтижесі қандай?",o:["True","False","3"],a:1,
+ task:"5 саны 5-ке тең бе, соны шығар (== пайдалан).",re:/^print\(\s*5\s*==\s*5\s*\)$/,hint:"print(5 == 5)"},
+{t:"Шарт",p:"Шарт бағдарламаға таңдау жасауға көмектеседі: шарт рас болса, ішкі код орындалады. Ішкі код төрт бос орыннан басталады. Жол соңындағы қос нүктені ұмытпа.",
+ c:'age = 20\nif age >= 18:\n    print("Сен ересексің")\nelse:\n    print("Сен кішісің")',q:"if жолының соңында қандай белгі тұрады?",o:[";",":","."],a:1,
+ task:"age саны 18-ге тең немесе одан үлкен болса деген шартты жаз (тек бір жол).",re:/^if\s+age\s*>=\s*18\s*:$/,hint:"if age >= 18:"},
+{t:"elif",p:"Шарт екіден көп болса, elif қолданамыз. Python шарттарды жоғарыдан төмен тексереді және бірінші рас болғанын ғана орындайды. else — ешбір шарт рас болмағандағы жол.",
+ c:'score = 75\nif score >= 90:\n    print("Үздік")\nelif score >= 60:\n    print("Жақсы")\nelse:\n    print("Тырыс")',q:"score = 75 болғанда экранға не шығады?",o:["Үздік","Жақсы","Тырыс"],a:1,
+ task:"score 60-қа тең немесе одан үлкен болса деген elif жолын жаз.",re:/^elif\s+score\s*>=\s*60\s*:$/,hint:"elif score >= 60:"},
+{t:"Цикл",p:"Цикл бір әрекетті бірнеше рет қайталайды. range(5) — әрекетті 5 рет орындау дегенді білдіреді.",
+ c:'for i in range(5):\n    print("Сәлем!")',q:"range(3) әрекетті қанша рет қайталайды?",o:["2","3","4"],a:1,
+ task:"5 рет қайталайтын цикл жаз (тек бір жол).",re:/^for\s+i\s+in\s+range\(\s*5\s*\)\s*:$/,hint:"for i in range(5):"},
+{t:"break",p:"break циклді дереу тоқтатады. Мысалы, керек мәнді тапқанда әрі қарай іздеудің қажеті жоқ. continue ағымдағы айналымды өткізіп, келесісіне көшеді.",
+ c:'for i in range(10):\n    if i == 3:\n        break\n    print(i)',q:"Жоғарыдағы код қандай сандарды шығарады?",o:["0, 1, 2","0, 1, 2, 3","1, 2, 3"],a:0,
+ task:"Циклді тоқтататын команданы жаз.",re:/^break$/,hint:"break"},
+{t:"while циклі",p:"while шарт рас болғанша қайталай береді. Шарт бір кезде жалған болуы керек, әйтпесе цикл ешқашан тоқтамайды. Сондықтан цикл ішінде санауышты өзгертеміз.",
+ c:'n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1',q:"Жоғарыдағы код қандай сандарды шығарады?",o:["1, 2","1, 2, 3","1, 2, 3, 4"],a:1,
+ task:"n саны 5-ке тең немесе одан кіші болғанша жалғасатын жолды жаз.",re:/^while\s+n\s*<=\s*5\s*:$/,hint:"while n <= 5:"},
+{t:"Тізімдер",p:"Тізім бірнеше мәнді бір айнымалыда сақтайды. Ол төртбұрышты жақшамен жазылады. Санау нөлден басталады: бірінші элемент — fruits[0]. append() жаңа элемент қосады.",
+ c:'fruits = ["алма", "алмұрт"]\nprint(fruits[0])\nfruits.append("өрік")\nprint(len(fruits))',q:"fruits[0] не береді?",o:["Тізімнің бірінші элементін","Тізімнің соңғы элементін","Тізімнің ұзындығын"],a:0,
+ task:"fruits тізіміне «шие» элементін қос.",re:/^fruits\.append\(\s*(["'])шие\1\s*\)$/,hint:'fruits.append("шие")'},
+{t:"Тізім бойынша цикл",p:"for циклі тізімнің әр элементін бір-бірден алады. Айнымалының аты кез келген болады, бірақ мағынасы түсінікті болғаны жөн.",
+ c:'fruits = ["алма", "алмұрт"]\nfor fruit in fruits:\n    print(fruit)',q:"Бұл код экранға неше жол шығарады?",o:["1","2","3"],a:1,
+ task:"fruits тізімінің әр элементін fruit айнымалысымен алатын жолды жаз.",re:/^for\s+fruit\s+in\s+fruits\s*:$/,hint:"for fruit in fruits:"},
+{t:"Кесінді",p:"Тізімнің немесе мәтіннің бір бөлігін кесінді арқылы аламыз: a[1:3] — 1-ші индекстен 3-ші индекске дейін, соңғысы кірмейді. Минус индекс соңынан санайды: a[-1] — соңғы элемент.",
+ c:'a = [10, 20, 30, 40]\nprint(a[1:3])\nprint(a[-1])',q:"print(a[1:3]) нәтижесі қандай?",o:["[10, 20]","[20, 30]","[20, 30, 40]"],a:1,
+ task:"a тізімінің соңғы элементін шығар.",re:/^print\(\s*a\[\s*-1\s*\]\s*\)$/,hint:"print(a[-1])"},
+{t:"Функциялар",p:"Функция — атауы бар код бөлігі. Оны бір рет жазып, көп рет шақыруға болады. def сөзі функцияны жасайды, return нәтижені қайтарады.",
+ c:'def greet(name):\n    return "Сәлем, " + name\n\nprint(greet("Ерлан"))',q:"Функцияны жасау үшін қай сөз қолданылады?",o:["def","for","print"],a:0,
+ task:"a және b қабылдайтын add функциясының бірінші жолын жаз.",re:/^def\s+add\(\s*a\s*,\s*b\s*\)\s*:$/,hint:"def add(a, b):"},
+{t:"Сөздіктер",p:"Сөздік деректі «кілт: мән» жұбымен сақтайды. Ол ирек жақшамен жазылады. Мәнді кілт арқылы табамыз, тізімдегідей нөмір арқылы емес.",
+ c:'student = {"аты": "Айгүл", "жасы": 12}\nprint(student["аты"])\nstudent["жасы"] = 13',q:"student['аты'] нені береді?",o:["Кілтті","«аты» кілтіне сәйкес мәнді","Сөздіктің ұзындығын"],a:1,
+ task:"student сөздігінен «ұпай» кілтінің мәнін шығар.",re:/^print\(\s*student\[\s*(["'])ұпай\1\s*\]\s*\)$/,hint:'print(student["ұпай"])'},
+{t:"Қателер",p:"Бағдарлама қате жіберсе, тоқтап қалады. try ішіне қауіпті кодты жазамыз, ал қате болса, except орындалады. Сонда бағдарлама құламайды.",
+ c:'try:\n    n = int("abc")\nexcept ValueError:\n    print("Бұл сан емес")',q:"int('abc') неге қате береді?",o:["abc мәтінін санға айналдыру мүмкін емес","int жазылуы қате","Тырнақша артық"],a:0,
+ task:"try блогының бірінші жолын жаз.",re:/^try\s*:$/,hint:"try:"},
+{t:"Файлдар",p:"Файлмен жұмыс істеу үшін open() қолданамыз. 'w' — жазу, 'r' — оқу режимі. with блогы файлды өзі жабады. Қазақша мәтін үшін encoding='utf-8' жазған дұрыс.",
+ c:'with open("note.txt", "w", encoding="utf-8") as f:\n    f.write("Сәлем!")',q:"Файлды жаңадан жазу үшін қандай режим керек?",o:["r","w","l"],a:1,
+ task:"note.txt файлын жазу режимінде ашатын жолды жаз (as f).",re:/^with\s+open\(\s*(["'])note\.txt\1\s*,\s*(["'])w\2\s*(,\s*encoding\s*=\s*(["'])utf-8\4\s*)?\)\s+as\s+f\s*:$/,hint:'with open("note.txt", "w") as f:'},
+{t:"Модульдер",p:"Модуль — дайын функциялар жинағы. import сөзі оны қосады. Мысалы, random кездейсоқ сан береді, ал math математикалық функциялар ұсынады.",
+ c:'import random\nn = random.randint(1, 10)\nprint(n)',q:"random.randint(1, 10) не істейді?",o:["1 мен 10 арасынан кездейсоқ бүтін сан береді","Тек 10 санын береді","Тізімді сұрыптайды"],a:0,
+ task:"random модулін қосатын жолды жаз.",re:/^import\s+random$/,hint:"import random"},
+{t:"Класстар",p:"Класс — объектілерге арналған үлгі. Student үлгісінен көп оқушы жасауға болады. __init__ объект жасалғанда бірден орындалады, self — объектінің өзі.",
+ c:'class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student("Айгүл")\nprint(s.name)',q:"self нені білдіреді?",o:["Объектінің өзін","Файлдың атын","Модульді"],a:0,
+ task:"Student деген класты жасайтын жолды жаз.",re:/^class\s+Student\s*:$/,hint:"class Student:"},
+{t:"Тізім жинақтау",p:"Тізімді бір жолда жасаудың қысқа жолы бар. Ол әдетте цикл мен append орнына қолданылады.",
+ c:'squares = [x * x for x in range(5)]\nprint(squares)',q:"Бұл код қандай тізім береді?",o:["[1, 4, 9, 16, 25]","[0, 1, 4, 9, 16]","[0, 2, 4, 6, 8]"],a:1,
+ task:"0-ден 4-ке дейінгі сандардан тұратын nums тізімін бір жолда жаса.",re:/^nums\s*=\s*\[\s*x\s+for\s+x\s+in\s+range\(\s*5\s*\)\s*\]$/,hint:"nums = [x for x in range(5)]"},
+{t:"Қорытынды жоба",p:"Енді үйренгенімізді біріктіреміз: «Санды тап» ойыны. Бағдарлама 1-ден 10-ға дейін санды ойлайды, ал сен тапқанша жалғастырады. Мұнда import, айнымалы, while, input, if және break қолданылады.",
+ c:'import random\nsecret = random.randint(1, 10)\nwhile True:\n    guess = int(input("Санды тап: "))\n    if guess == secret:\n        print("Дұрыс!")\n        break\n    print("Қайта көр")',q:"while True: циклін қай команда тоқтатады?",o:["break","print","import"],a:0,
+ task:"Бағдарлама ойлаған санды secret айнымалысына сақта (1-ден 10-ға дейін кездейсоқ).",re:/^secret\s*=\s*random\.randint\(\s*1\s*,\s*10\s*\)$/,hint:"secret = random.randint(1, 10)"}
+];
+const K=["а","ә","б"];
+let cur=0,done={};
+try{done=JSON.parse(localStorage.getItem("kz-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("kz-done",JSON.stringify(done))}catch(e){}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const OUT={"Бағдарлама":"Сәлем, әлем!","Айнымалылар":"Айгүл","Енгізу":"Атың кім? Айгүл\nСәлем, Айгүл","Сандар":"14\n3\n1","Мәтін":"5\nСәлем, Айгүл!","Салыстыру":"True\nFalse\nTrue","Шарт":"Сен ересексің","elif":"Жақсы","Цикл":"Сәлем!\nСәлем!\nСәлем!\nСәлем!\nСәлем!","break":"0\n1\n2","while циклі":"1\n2\n3","Тізімдер":"алма\n3","Тізім бойынша цикл":"алма\nалмұрт","Кесінді":"[20, 30]\n40","Функциялар":"Сәлем, Ерлан","Сөздіктер":"Айгүл","Қателер":"Бұл сан емес","Файлдар":"(экранға ештеңе шықпайды, note.txt файлына «Сәлем!» жазылады)","Модульдер":"7 (әр жолы басқа сан шығады)","Класстар":"Айгүл","Тізім жинақтау":"[0, 1, 4, 9, 16]","Қорытынды жоба":"Санды тап: 4\nҚайта көр\nСанды тап: 7\nДұрыс!"};
+const cells=(a,hi=[],ni)=>'<div class="cells">'+a.map((x,i)=>`<div class="cell${hi.includes(i)?" hi":""}">${ni?"":"<small>"+i+"</small>"}${esc(String(x))}</div>`).join("")+"</div>";
+const cap=t=>`<p class="cap">${t}</p>`;
+const FIG={
+"Айнымалылар":()=>`<div class="cells"><div class="cell"><small>name</small>"Айгүл"</div><div class="cell"><small>age</small>12</div></div>`+cap("Әр айнымалы — аты жазылған жәшік, ішінде мән жатыр."),
+"Мәтін":()=>cells([..."Айгүл"])+cap("Мәтіннің әр таңбасының нөмірі бар. Санау 0-ден басталады, сондықтан len = 5."),
+"Шарт":()=>`<div class="flow"><b>age &gt;= 18 ?</b><div><em>иә</em> print("Сен ересексің")</div><div><em>жоқ</em> print("Сен кішісің")</div></div>`+cap("Python шартты тексереді де, екі жолдың біреуін таңдайды."),
+"Цикл":()=>cells(Array(5).fill("Сәлем!"))+cap("range(5) — бес айналым: 0, 1, 2, 3, 4."),
+"while циклі":()=>cells([1,2,3],[],1)+cap("n = 1, 2, 3 болғанда код орындалады. n = 4 болғанда шарт жалған, цикл тоқтайды."),
+"Тізімдер":()=>cells(["алма","алмұрт","өрік"],[0])+cap("fruits[0] — алма. Нөмір 0-ден басталады."),
+"Кесінді":()=>cells([10,20,30,40],[1,2])+cap("a[1:3] — 20 мен 30. Соңғы нөмір (3) кірмейді."),
+"Функциялар":()=>`<div class="mach"><span>"Ерлан"</span><i>▸</i><b>greet</b><i>▸</i><span>"Сәлем, Ерлан"</span></div>`+cap("Кіріс беріледі, функция өңдейді, нәтиже қайтады."),
+"Сөздіктер":()=>`<div class="kv"><span>"аты"</span><span>"Айгүл"</span><span>"жасы"</span><span>12</span></div>`+cap("Әр кілт өз мәнін көрсетеді.")
+};
+const screen=l=>OUT[l.t]?`<div class="screen"><span>Экранда:</span>${esc(OUT[l.t])}</div>`:"";
+const fig=l=>FIG[l.t]?`<div class="fig">${FIG[l.t]()}</div>`:"";
+const P=[
+{t:"Сәлемдесу",d:"Пайдаланушының атын оқы және «Сәлем, ат!» деп шығар (ат орнына енгізілген сөз тұрады).",h:"Кеңес: name = input() жолды оқиды. Нәтижені f-жолмен немесе + арқылы құр.",tests:[["Айгүл","Сәлем, Айгүл!"],["Ерлан","Сәлем, Ерлан!"],["Дана","Сәлем, Дана!"]]},
+{t:"Екі санның қосындысы",d:"Екі бүтін санды (әрқайсысы жеке жолда) оқып, олардың қосындысын шығар.",h:"Кеңес: int(input()) енгізілген мәтінді санға айналдырады.",tests:[["2\n3","5"],["10\n-4","6"],["0\n0","0"]]},
+{t:"Жұп па, тақ па?",d:"Бір бүтін санды оқы. Сан жұп болса «жұп», тақ болса «тақ» деп шығар.",h:"Кеңес: n % 2 санды 2-ге бөлгендегі қалдықты береді.",tests:[["4","жұп"],["7","тақ"],["0","жұп"]]},
+{t:"Қосынды 1-ден n-ге дейін",d:"n санын оқы және 1 + 2 + ... + n қосындысын шығар. Цикл қолдан.",h:"Кеңес: total = 0 деп баста, for i in range(1, n + 1): ішінде total-ға i қос.",tests:[["5","15"],["1","1"],["10","55"]]},
+{t:"Санау",d:"n санын оқы. 1-ден n-ге дейінгі сандарды әрқайсысын жаңа жолға шығар.",h:"Кеңес: for i in range(1, n + 1): print(i)",tests:[["3","1\n2\n3"],["1","1"],["5","1\n2\n3\n4\n5"]]},
+{t:"Ең үлкен сан",d:"Бос орынмен бөлінген сандар жолын оқы (мысалы: 3 8 2). Ең үлкен санды шығар.",h:"Кеңес: input().split() сөздер тізімін береді, әрқайсысын int() ет. Содан кейін max() қолдануға болады.",tests:[["3 8 2","8"],["5","5"],["-1 -5 -3","-1"]]},
+{t:"Факториал",d:"n санын оқы және n! шығар. n! = 1 · 2 · ... · n, ал 0! = 1.",h:"Кеңес: result = 1 деп баста да, циклде result-ты көбейте бер.",tests:[["5","120"],["0","1"],["3","6"]]},
+{t:"Палиндром",d:"Сөзді оқы. Сөз оңнан да, солдан да бірдей оқылса «иә», әйтпесе «жоқ» деп шығар.",h:"Кеңес: word[::-1] сөзді кері айналдырады. Оны word-пен салыстыр.",tests:[["ана","иә"],["бала","жоқ"],["көк","иә"]]}
+];
+let mode=0;
+const items=()=>mode?P:L,key=i=>mode?"p"+i:i;
+const norm=t=>String(t).replace(/\r/g,"").split("\n").map(x=>x.replace(/\s+$/,"")).join("\n").trim();
+const sh=t=>esc(t)||"(бос)";
+const rd=x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles["files"][x]===undefined)throw "File not found: '"+x+"'";return Sk.builtinFiles["files"][x]};
+async function runPy(code,inp){let out="";const q=inp.split("\n");
+ Sk.configure({output:t=>{out+=t},read:rd,inputfun:()=>q.length?q.shift():"",inputfunTakesPrompt:false,__future__:Sk.python3,execLimit:4000,yieldLimit:200});
+ await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true));return out}
+function head(){
+ const tb=document.getElementById("tabs");tb.innerHTML="";
+ ["Сабақтар","Есептер"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.className=i===mode?"on":"";b.onclick=()=>{mode=i;cur=0;render()};tb.appendChild(b)});
+ const A=items(),o=document.getElementById("steps");o.innerHTML="";
+ A.forEach((l,i)=>{const li=document.createElement("li");li.className=(done[key(i)]?"done ":"")+(i===cur?"on":"");
+  const b=document.createElement("button");b.textContent=l.t;
+  if(i===cur){b.setAttribute("aria-current","step");requestAnimationFrame(()=>{o.scrollLeft=Math.max(0,li.offsetLeft-20)})}
+  b.onclick=()=>{cur=i;render()};li.appendChild(b);o.appendChild(li)});
+ const n=A.filter((_,i)=>done[key(i)]).length;
+ document.getElementById("fill").style.width=(n/A.length*100)+"%";
+ const pb=document.getElementById("pb");pb.setAttribute("aria-valuenow",n);pb.setAttribute("aria-valuemax",A.length);
+}
+function render(){mode?renderP():renderL()}
+function renderL(){
+ head();const l=L[cur],v=document.getElementById("view");
+ v.innerHTML=`<h2>${l.t}</h2><p>${l.p}</p><pre>${esc(l.c)}</pre>${screen(l)}${fig(l)}
+ <h3>Сұрақ</h3><p>${l.q}</p><div id="opts"></div>
+ <h3>Тапсырма</h3><p>${l.task}</p>
+ <div class="repl"><span>&gt;&gt;&gt;</span><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Код"></div>
+ <div class="row"><button class="btn" id="chk">Тексеру</button><button class="btn alt" id="hint">Кеңес</button></div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+ <div class="nav2"><button class="btn alt" id="prev">Алдыңғы сабақ</button><button class="btn" id="next">Келесі сабақ</button></div>`;
+ const o=document.getElementById("opts");
+ l.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";
+  b.innerHTML=`<span class="k">${K[i]})</span><span>${esc(t)}</span>`;
+  b.onclick=()=>b.classList.add(i===l.a?"ok":"bad");o.appendChild(b)});
+ const m=document.getElementById("msg"),inp=document.getElementById("code");
+ const check=()=>{
+  if(l.re.test(inp.value.trim())){
+   m.className="msg ok";m.textContent="Дұрыс. Сабақ өтілді.";done[cur]=1;save();head();
+   if(L.every((_,i)=>done[i]))m.textContent="Дұрыс. Жиырма екі сабақтың бәрі өтілді! Енді «Есептер» бөліміне өт.";
+  }else{m.className="msg bad";m.textContent="Әлі дұрыс емес. Әр таңбаны тексер: жақша, тырнақша, қос нүкте. Қиын болса, «Кеңес» бас."}};
+ document.getElementById("chk").onclick=check;
+ inp.onkeydown=e=>{if(e.key==="Enter")check()};
+ document.getElementById("hint").onclick=()=>{m.className="msg hint";m.textContent="Кеңес: "+l.hint};
+ document.getElementById("prev").onclick=()=>{if(cur>0){cur--;render()}};
+ document.getElementById("next").onclick=()=>{if(cur<L.length-1)cur++;else{mode=1;cur=0}render()};
+}
+function renderP(){
+ head();const q=P[cur],v=document.getElementById("view");
+ v.innerHTML=`<h2>${q.t}</h2><p>${q.d}</p>
+ <h3>Кодың</h3><textarea id="pc" class="ed" rows="10" spellcheck="false" autocapitalize="off" aria-label="Python коды"># Осында код жаз\n</textarea>
+ <div class="row"><button class="btn" id="go">Іске қосу және тексеру</button><button class="btn alt" id="hn">Кеңес</button></div>
+ <div id="res" aria-live="polite"></div>
+ <div class="nav2"><button class="btn alt" id="prev">Алдыңғы есеп</button><button class="btn" id="next">Келесі есеп</button></div>`;
+ const ta=document.getElementById("pc"),res=document.getElementById("res");
+ ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end")}};
+ document.getElementById("hn").onclick=()=>{res.innerHTML=`<p class="msg hint">${q.h}</p>`};
+ document.getElementById("go").onclick=async()=>{
+  if(!window.Sk){res.innerHTML='<p class="msg bad">Код орындау қызметі жүктелмеді. Интернет байланысын тексеріп, бетті жаңарт.</p>';return}
+  res.innerHTML='<p class="msg">Тексеріліп жатыр...</p>';let ok=0,html="";
+  for(let i=0;i<3;i++){const [inp,exp]=q.tests[i];let got="",err="";
+   try{got=await runPy(ta.value,inp)}catch(e){err=String(e)}
+   const pass=!err&&norm(got)===norm(exp);if(pass)ok++;
+   html+=`<div class="test ${pass?"ok":"bad"}"><b>Тест ${i+1}: ${pass?"өтті":"өтпеді"}</b><div class="io"><span>Кіріс</span><code>${sh(inp)}</code><span>Күтілген</span><code>${sh(exp)}</code><span>Сенің нәтижең</span><code>${sh(err?"Қате: "+err:got)}</code></div></div>`}
+  res.innerHTML=html+`<p class="msg ${ok===3?"ok":"bad"}">${ok===3?"Барлық 3 тест өтті. Есеп шешілді!":ok+" / 3 тест өтті. Нәтижені күтілгенмен салыстыр."}</p>`;
+  if(ok===3){done["p"+cur]=1;save();head()}};
+ document.getElementById("prev").onclick=()=>{if(cur>0){cur--;render()}};
+ document.getElementById("next").onclick=()=>{if(cur<P.length-1){cur++;render()}};
+}
+render();
+</script>
+</body>
+</html>
